@@ -320,6 +320,72 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &8536967580949648643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4775705133507458981}
+  - component: {fileID: 8515054986504746142}
+  - component: {fileID: 7005888939812722228}
+  m_Layer: 0
+  m_Name: TouchPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4775705133507458981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8536967580949648643}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.28, z: 0}
+  m_LocalScale: {x: 1.2050027, y: 1.5309224, z: 1.1393307}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5308165819613811681}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8515054986504746142
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8536967580949648643}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7005888939812722228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8536967580949648643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cce5cc02a6b2614bae8ecbc3b9edd09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &9092075939603370375
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,7 +401,7 @@ GameObject:
   - component: {fileID: 6629126505998656637}
   - component: {fileID: 348442040513220094}
   - component: {fileID: 3557457474673472547}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: RescueTargets
   m_TagString: RescueTarget
   m_Icon: {fileID: 0}
@@ -358,6 +424,7 @@ Transform:
   - {fileID: 3890822772376291650}
   - {fileID: 7858621043328662061}
   - {fileID: 4873877339221131854}
+  - {fileID: 4775705133507458981}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8402388111126446853
@@ -432,7 +499,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -450,12 +517,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e8ab782b3f59de45878d1fcfb56dd27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RescueTarget
-  MoveSpeed: 2.5
+  MoveSpeed: 3
   offset: {x: 0, y: 0, z: 0}
   ResetLight: {fileID: 3627519029241038687}
   CheckMark: {fileID: 412916122073058657}
   RescueSE: {fileID: 8300000, guid: 0f73ae800e3ebdb4b8dc8dc04746d151, type: 3}
   EnemyAtackSE: {fileID: 8300000, guid: c9774722a57dc5340b93ec3ba2a96be6, type: 3}
+  followPlayer: 0
 --- !u!54 &348442040513220094
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -479,9 +547,9 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 116
   m_CollisionDetection: 0
 --- !u!82 &3557457474673472547
 AudioSource:
@@ -679,6 +747,10 @@ PrefabInstance:
     - target: {fileID: 1231873419245186938, guid: fdf678a7193c58346a367114b3da57ac, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1231873419245186938, guid: fdf678a7193c58346a367114b3da57ac, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1238898212176575418, guid: fdf678a7193c58346a367114b3da57ac, type: 3}
       propertyPath: m_Layer
@@ -1004,6 +1076,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: fe12e4db8101a6141b5577e1e8d25103, type: 2}
+    - target: {fileID: 5316820693925015571, guid: fdf678a7193c58346a367114b3da57ac, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5340063348028714957, guid: fdf678a7193c58346a367114b3da57ac, type: 3}
       propertyPath: m_Layer
       value: 8
