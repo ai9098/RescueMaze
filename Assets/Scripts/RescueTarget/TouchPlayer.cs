@@ -4,28 +4,28 @@ using UnityEngine.Audio;
 
 public class TouchPlayer : MonoBehaviour
 {
-    private RescueTarget RT; // ‹~o‘ÎÛ‚ÌƒRƒ“ƒgƒ[ƒ‰[‚ğæ“¾
+    private RescueTarget RT; // æ•‘å‡ºå¯¾è±¡ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚’å–å¾—
     
     private void Awake()
     {
-        RT = GetComponentInParent<RescueTarget>(); // ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ‘ã“ü
+        RT = GetComponentInParent<RescueTarget>(); // ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»£å…¥
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        // ƒvƒŒƒCƒ„[‚ÉG‚ê‚½‚ç‚Â‚¢‚Ä‚¢‚­
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«è§¦ã‚ŒãŸã‚‰ã¤ã„ã¦ã„ã
         if (!RT.followPlayer && other.CompareTag("Player"))
         {
             RT.TouchedPlayer();
         }
 
-        // “G‚ÉG‚ê‚½‚ç‰ŠúˆÊ’u‚É–ß‚é
+        // æ•µã«è§¦ã‚ŒãŸã‚‰åˆæœŸä½ç½®ã«æˆ»ã‚‹
         if (RT.followPlayer && other.CompareTag("HitDetection"))
         {
             RT.TouchedEnemy();
         }
 
-        // ƒNƒŠƒAƒGƒŠƒA‚É“’B‚µ‚½‚ç
+        // ã‚¯ãƒªã‚¢ã‚¨ãƒªã‚¢ã«åˆ°é”ã—ãŸã‚‰ã€ä»¥é™ã¯è¿½è·¡ã—ãªã„
         if (other.CompareTag("ClearFloor"))
         {
             RT.TouchedGoal();
